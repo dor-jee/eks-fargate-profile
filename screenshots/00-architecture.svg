@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Inter, DejaVu Sans, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37475a"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d86613"/></marker>
+</defs>
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#16212e">eks-fargate-profile</text>
+<text x="30" y="64" font-size="14" fill="#5b6b7b">Pods in namespace dev run on AWS Fargate, the rest stays on EC2</text>
+
+<g><rect x="800" y="24" width="200" height="52" rx="8" fill="#f2f4f7" stroke="#8a97a6"/><text x="900" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#16212e">Operator workstation</text><text x="900" y="64" text-anchor="middle" font-size="12" fill="#5b6b7b">kubectl · AWS Console</text></g>
+
+<rect x="20" y="96" width="1060" height="470" rx="10" fill="#fbfcfd" stroke="#232f3e" stroke-width="2"/>
+<text x="36" y="120" font-size="14" font-weight="700" fill="#232f3e">AWS Cloud</text>
+<rect x="36" y="132" width="1028" height="418" rx="8" fill="none" stroke="#00a1c9" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="50" y="154" font-size="13" font-weight="700" fill="#00799b">Region eu-central-2 (Zürich)</text>
+
+<rect x="52" y="170" width="640" height="364" rx="8" fill="#f7fbf3" stroke="#3f8624" stroke-width="2"/>
+<text x="66" y="192" font-size="13" font-weight="700" fill="#2c6a15">VPC 192.168.0.0/16 · eks-worker-node-vpc-stack-VPC</text>
+
+<rect x="68" y="204" width="608" height="138" rx="6" fill="#eef7e8" stroke="#3f8624"/>
+<text x="80" y="224" font-size="12" font-weight="700" fill="#2c6a15">Public subnets · 192.168.0.0/18 and 192.168.64.0/18</text>
+<rect x="84" y="238" width="380" height="92" rx="6" fill="#ffffff" stroke="#d86613" stroke-width="1.5"/>
+<text x="98" y="260" font-size="13" font-weight="700" fill="#a64a00">EC2 managed node group · 2 × t3.small</text>
+<text x="98" y="280" font-size="11" fill="#16212e">kube-system pods and the nginx pod in namespace default</text>
+<text x="98" y="298" font-size="11" fill="#5b6b7b">ip-192-168-30-126 (2a) · ip-192-168-110-238 (2b)</text>
+<text x="98" y="316" font-size="11" fill="#5b6b7b">built in the eks-cluster-node-group project</text>
+<rect x="484" y="238" width="176" height="92" rx="6" fill="#ffffff" stroke="#8a97a6" stroke-dasharray="4 3"/>
+<text x="572" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#4a5a6a">NAT gateway</text>
+<text x="572" y="298" text-anchor="middle" font-size="11" fill="#5b6b7b">outbound path for</text>
+<text x="572" y="314" text-anchor="middle" font-size="11" fill="#5b6b7b">private subnets</text>
+
+<rect x="68" y="356" width="608" height="162" rx="6" fill="#f1f4f8" stroke="#8a97a6"/>
+<text x="80" y="376" font-size="12" font-weight="700" fill="#4a5a6a">Private subnets · 192.168.128.0/18 and 192.168.192.0/18</text>
+<rect x="84" y="392" width="380" height="112" rx="6" fill="#ffffff" stroke="#d86613" stroke-width="1.5"/>
+<text x="98" y="414" font-size="13" font-weight="700" fill="#a64a00">Fargate node · one pod per node</text>
+<text x="98" y="432" font-size="11" fill="#5b6b7b">fargate-ip-192-168-177-31 · v1.37.1</text>
+<rect x="98" y="444" width="352" height="48" rx="6" fill="#eaf1fb" stroke="#2e73d1"/>
+<text x="110" y="464" font-size="12" font-weight="700" fill="#1b4f9c">nginx pod · namespace dev</text>
+<text x="110" y="482" font-size="11" fill="#16212e">label profile=fargate · IP from the subnet range</text>
+<text x="490" y="440" font-size="11" fill="#5b6b7b">image pull goes out</text>
+<text x="490" y="456" font-size="11" fill="#5b6b7b">through the NAT gateway</text>
+
+<rect x="720" y="170" width="340" height="150" rx="8" fill="#fdf1f4" stroke="#c7254e" stroke-width="1.5"/>
+<text x="890" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#9c1a3c">Amazon EKS control plane</text>
+<text x="890" y="210" text-anchor="middle" font-size="11" fill="#5b6b7b">AWS-managed · cluster eks-cluster-test</text>
+<text x="890" y="236" text-anchor="middle" font-size="11" fill="#16212e">Scheduler matches each new pod against</text>
+<text x="890" y="252" text-anchor="middle" font-size="11" fill="#16212e">the Fargate profile selectors</text>
+<text x="890" y="278" text-anchor="middle" font-size="11" fill="#16212e">no match: pod goes to the EC2 nodes</text>
+<text x="890" y="298" text-anchor="middle" font-size="11" fill="#5b6b7b">kube-system and default stay on the EC2 nodes</text>
+
+<rect x="720" y="340" width="340" height="194" rx="8" fill="#f3f0fb" stroke="#8c4fff" stroke-width="1.5"/>
+<text x="890" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#5a2fb0">Fargate profile dev-profile</text>
+<text x="890" y="380" text-anchor="middle" font-size="11" fill="#5b6b7b">Status Active · created in the EKS console</text>
+<text x="890" y="406" text-anchor="middle" font-size="11" fill="#16212e">Pod selector: namespace dev</text>
+<text x="890" y="424" text-anchor="middle" font-size="11" fill="#16212e">Match label: profile = fargate</text>
+<text x="890" y="446" text-anchor="middle" font-size="11" fill="#5b6b7b">selectors can't be changed after creation</text>
+<text x="890" y="472" text-anchor="middle" font-size="11" fill="#16212e">Subnets: 2 private subnets</text>
+<text x="890" y="494" text-anchor="middle" font-size="11" fill="#16212e">Pod execution role: eks-fargate-role</text>
+<text x="890" y="512" text-anchor="middle" font-size="11" fill="#5b6b7b">use case EKS - Fargate pod</text>
+
+<path d="M900 76 V170" fill="none" stroke="#37475a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M720 245 H706 V470 H464" fill="none" stroke="#d86613" stroke-width="1.8" marker-end="url(#o)"/>
+<path d="M464 410 H600 V330" fill="none" stroke="#37475a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<g font-size="11" font-weight="700" text-anchor="middle" fill="#fff">
+<circle cx="900" cy="130" r="10" fill="#37475a"/><text x="900" y="134">1</text>
+<circle cx="706" cy="360" r="10" fill="#d86613"/><text x="706" y="364">2</text>
+<circle cx="520" cy="470" r="10" fill="#d86613"/><text x="520" y="474">3</text>
+</g>
+
+<g font-size="12" fill="#37475a">
+<text x="36" y="592"><tspan font-weight="700">1</tspan> kubectl apply creates the Deployment in namespace dev.   <tspan font-weight="700">2</tspan> The new pod matches the dev-profile selectors.</text>
+<text x="36" y="612"><tspan font-weight="700">3</tspan> Fargate starts a dedicated node for that pod in a private subnet. Pods outside dev keep running on the EC2 node group.</text>
+</g>
+</svg>
